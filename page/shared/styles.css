@@ -1,0 +1,1411 @@
+/* ==========================================================================
+   1. VARIABLES GLOBALES Y CONFIGURACIÓN BASE
+   ========================================================================== */
+@font-face {
+    font-family: 'VCR OSD Mono';
+    src: url('fonts/VCR_OSD_MONO_1.001.woff') format('woff');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    /* Paleta General / Caraota Games */
+    --dark-bg: #050508;
+    --card-bg: rgba(12, 12, 18, 0.95);
+    --studio-blue: #3b82f6; 
+    
+    /* Paleta Fiumba */
+    --primary-green: #00ff66; 
+    --blood-red: #ff3333;
+
+    /* Paleta Geometry Adventure */
+    --geo-neon-blue: #00f0ff;
+    --geo-neon-purple: #bd00ff;
+    --geo-neon-yellow: #ffe600;
+    --geo-dark-card: rgba(10, 6, 22, 0.93);
+
+    /* Paleta Five Nights in the UCLA */
+    --ucla-alert-red: #ff1133;
+    --ucla-static-gray: #8899a6;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--dark-bg);
+    color: #e0e0e0;
+    font-family: 'Share Tech Mono', monospace;
+    overflow-x: hidden;
+}
+
+/* Efecto de niebla ambiental de fondo */
+.fog-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, transparent 20%, var(--dark-bg) 95%);
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* ==========================================================================
+   2. BARRA DE NAVEGACIÓN (NAVBAR COMPARTIDA)
+   ========================================================================== */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(5, 5, 8, 0.9);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    z-index: 100;
+    padding: 15px 20px;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-logo {
+    font-family: 'VCR OSD Mono', monospace !important;
+    color: #ffffff;
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+.back-studio {
+    font-size: 1.1rem;
+    color: #888;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.back-studio:hover {
+    color: white;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.nav-links a {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: all 0.2s ease;
+}
+
+.nav-links a:hover { 
+    color: white; 
+}
+
+/* Botón destacado para FIUMBA en la Navbar */
+.nav-links .nav-highlight-fiumba {
+    color: white !important;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    padding: 4px 12px;
+    border-radius: 3px;
+    text-shadow: none;
+    box-shadow: none;
+}
+
+.nav-links .nav-highlight-fiumba:hover {
+    background: transparent;
+    color: white !important;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+/* Botón destacado para GEOMETRY ADVENTURE en la Navbar */
+.nav-links .nav-highlight-geo {
+    color: rgba(255, 255, 255, 0.7) !important;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 4px 12px;
+    border-radius: 3px;
+    text-shadow: none;
+    box-shadow: none;
+    opacity: 0.7;
+}
+
+.nav-links .nav-highlight-geo:hover {
+    background: transparent;
+    color: rgba(255, 255, 255, 0.7) !important;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+/* Botón destacado para FIVE NIGHTS IN THE UCLA en la Navbar */
+.nav-links .nav-highlight-ucla {
+    color: rgba(255, 255, 255, 0.7) !important;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 4px 12px;
+    border-radius: 3px;
+    text-shadow: none;
+    box-shadow: none;
+    opacity: 0.7;
+    animation: none;
+}
+
+.nav-links .nav-highlight-ucla:hover {
+    background: transparent;
+    color: rgba(255, 255, 255, 0.7) !important;
+    border-color: rgba(255, 255, 255, 0.25);
+    box-shadow: none;
+    text-shadow: none;
+    animation: none;
+}
+
+.nav-links .disabled-link {
+    pointer-events: none;
+    cursor: default;
+}
+
+/* ==========================================================================
+   3. ESTRUCTURA HERO (PANTALLA DE INICIO COMPARTIDA)
+   ========================================================================== */
+.hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    position: relative;
+}
+
+.studio-hero {
+    background: radial-gradient(circle, #111424 0%, var(--dark-bg) 100%);
+}
+
+.studio-title {
+    font-family: 'VCR OSD Mono', monospace !important;
+    font-size: calc(3rem + 4vw);
+    font-weight: 700;
+    color: white;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.studio-subtitle {
+    font-size: 1.2rem;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.hero-bottom-text {
+    position: absolute;
+    left: 50%;
+    bottom: 30px;
+    transform: translateX(-50%);
+    color: #8aa6ff;
+    font-size: 0.95rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.9;
+    animation: bounce 2s infinite;
+}
+
+.scroll-indicator {
+    position: absolute;
+    left: 0;
+    right: 0;
+    width: 100%;
+    bottom: 30px;
+    color: #444;
+    animation: bounce 2s infinite;
+    font-size: 1.1rem;
+    text-align: center;
+}
+
+/* ==========================================================================
+   4. BLOQUES DE CONTENIDO Y EFECTO SCROLL REVEAL
+   ========================================================================== */
+.content { 
+    padding: 40px 0; 
+    position: relative;
+    z-index: 1;
+}
+
+.reveal-section {
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.text-block {
+    width: 100%;
+    max-width: 950px;
+    background: var(--card-bg);
+    padding: 45px;
+    border: 1px solid #1a1a26;
+    border-radius: 4px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+    
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.text-block.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.text-block h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.text-block p {
+    font-size: 1.15rem;
+    line-height: 1.7;
+    color: #b5b5c0;
+}
+
+.studio-block { 
+    border-top: 4px solid var(--studio-blue); 
+}
+
+.studio-block h2 { 
+    color: var(--studio-blue); 
+}
+
+/* ==========================================================================
+   5. TARJETAS DE PROYECTOS (SECCIÓN DE CARAOTA GAMES)
+   ========================================================================== */
+.studio-intro-grid {
+    display: grid;
+    gap: 24px;
+}
+
+.studio-intro-copy h2 {
+    margin-bottom: 12px;
+}
+
+.studio-pill {
+    display: inline-block;
+    font-family: 'VCR OSD Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #8aa6ff;
+    margin-bottom: 12px;
+}
+
+.studio-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.studio-mini-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 18px;
+    border-left: 3px solid var(--studio-blue);
+    border-radius: 4px;
+}
+
+.studio-mini-card h3 {
+    font-family: 'VCR OSD Mono', monospace;
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+    color: white;
+}
+
+.studio-mini-card p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.studio-banner {
+    display: flex;
+    gap: 20px;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.12), rgba(0, 255, 102, 0.08));
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+.studio-quote {
+    max-width: 280px;
+    font-family: 'VCR OSD Mono', monospace;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: #ffffff;
+    padding: 16px;
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 4px;
+}
+
+.studio-roadmap {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.roadmap-item {
+    background: #0a0a10;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 18px;
+    border-radius: 4px;
+}
+
+.roadmap-item h3 {
+    font-family: 'VCR OSD Mono', monospace;
+    font-size: 0.95rem;
+    color: white;
+    margin-bottom: 8px;
+}
+
+.projects-grid-studio {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.projects-grid-studio .project-card {
+    flex: 1;
+    min-width: 250px;
+    margin-top: 0;
+}
+
+.project-card {
+    background: #0d0d14;
+    border: 1px solid #1e1e2f;
+    padding: 25px;
+    border-radius: 4px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.3s ease;
+}
+
+.project-card h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+    color: white;
+}
+
+.project-card p {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.project-status {
+    display: inline-block;
+    font-size: 0.75rem;
+    padding: 2px 8px;
+    font-weight: bold;
+    border-radius: 2px;
+    margin-bottom: 10px;
+}
+
+.card-fiumba:hover {
+    border-color: var(--primary-green);
+    box-shadow: 0 10px 20px rgba(0, 255, 102, 0.05);
+}
+
+.card-geometry:hover {
+    border-color: var(--geo-neon-blue);
+    box-shadow: 0 10px 20px rgba(0, 240, 255, 0.05);
+}
+
+.card-ucla:hover {
+    border-color: var(--ucla-alert-red);
+    box-shadow: 0 10px 20px rgba(255, 17, 51, 0.08);
+}
+
+.disabled-project {
+    opacity: 0.55;
+    cursor: default;
+    pointer-events: none;
+    filter: grayscale(0.25);
+}
+
+.disabled-project:hover {
+    border-color: #1e1e2f;
+    box-shadow: none;
+}
+
+.status-active {
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+    opacity: 0.8;
+}
+
+.status-dev {
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+    opacity: 0.8;
+}
+
+.status-pre {
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+    opacity: 0.8;
+}
+
+/* ==========================================================================
+   6. SECCIÓN ESPECÍFICA DE FIUMBA (ZOMBIE APOCALYPSE)
+   ========================================================================== */
+.navbar-fiumba {
+    border-bottom: 1px solid rgba(0, 255, 102, 0.15);
+}
+
+.fiumba-hero-bg {
+    background: radial-gradient(circle, #250a0a 0%, var(--dark-bg) 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.fiumba-bg-slider {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.fiumba-bg-slide {
+    position: absolute;
+    inset: -10% -8%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: blur(10px) saturate(1.1);
+    opacity: 0;
+    transform: scale(1.1);
+    will-change: opacity;
+}
+
+.fiumba-bg-slide::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(5, 5, 8, 0.15), rgba(5, 5, 8, 0.25));
+}
+
+.fiumba-bg-slide.slide-1 { background-image: url('../fiumba/FIUMBAscreenshot1.png'); }
+.fiumba-bg-slide.slide-2 { background-image: url('../fiumba/FIUMBAscreenshot2.png'); }
+.fiumba-bg-slide.slide-3 { background-image: url('../fiumba/FIUMBAscreenshot3.png'); }
+
+.hero-content-box {
+    position: relative;
+    z-index: 2;
+}
+
+.hero {
+    position: relative;
+    z-index: 1;
+}
+
+.scroll-indicator {
+    position: absolute;
+    left: 0;
+    right: 0;
+    width: 100%;
+    bottom: 30px;
+    color: #444;
+    animation: bounce 2s infinite;
+    font-size: 1.1rem;
+    text-align: center;
+    z-index: 2;
+}
+
+.fiumba-hero-bg::before {
+    content: '';
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    background: rgba(255, 51, 51, 0.15);
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.fiumba-title {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    font-size: calc(3.5rem + 3vw);
+    color: #fff;
+    position: relative;
+    z-index: 2;
+    text-shadow: none;
+}
+
+.fiumba-teaser-section {
+    max-width: 1200px;
+    margin: 0 auto 40px;
+    padding: 0 20px 40px;
+}
+
+.fiumba-teaser-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #8f8f9a;
+    margin-bottom: 18px;
+    text-align: center;
+}
+
+.fiumba-teaser-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.fiumba-teaser-card {
+    background: rgba(10, 10, 16, 0.92);
+    border: 1px solid rgba(255, 51, 51, 0.2);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    cursor: pointer;
+    padding: 0;
+    text-align: left;
+}
+
+.fiumba-teaser-card:focus {
+    outline: 2px solid rgba(255, 51, 51, 0.8);
+    outline-offset: 2px;
+}
+
+.fiumba-image-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.fiumba-image-modal.is-open {
+    display: flex;
+}
+
+.fiumba-image-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.86);
+    backdrop-filter: blur(6px);
+}
+
+.fiumba-image-modal-content {
+    position: relative;
+    z-index: 1;
+    max-width: min(92vw, 1000px);
+    max-height: 92vh;
+}
+
+.fiumba-image-modal-content img {
+    width: 100%;
+    height: auto;
+    max-height: 92vh;
+    object-fit: contain;
+    border-radius: 10px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+}
+
+.fiumba-image-modal-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.18);
+    color: white;
+    font-size: 1.6rem;
+    cursor: pointer;
+}
+
+.fiumba-teaser-image {
+    height: 220px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.fiumba-teaser-card:hover .fiumba-teaser-image {
+    transform: scale(1.03);
+    filter: saturate(1.15);
+}
+
+.teaser-1 { background-image: url('../fiumba/FIUMBAscreenshot1.png'); }
+.teaser-2 { background-image: url('../fiumba/FIUMBAscreenshot2.png'); }
+.teaser-3 { background-image: url('../fiumba/FIUMBAscreenshot3.png'); }
+
+.fiumba-subtitle {
+    font-size: 1.3rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #aa9999;
+    position: relative;
+    z-index: 2;
+}
+
+.text-block:not(.studio-block):not(.text-block-geo) h2 { 
+    color: var(--primary-green); 
+    border-top: 4px solid var(--primary-green);
+    padding-top: 5px;
+}
+
+.fiumba-content-card {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.fiumba-download-card {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0;
+}
+
+.fiumba-download-card .fiumba-card-background {
+    display: none !important;
+}
+
+.fiumba-card-background {
+    position: absolute;
+    inset: -10% -8%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: blur(8px) saturate(1.1);
+    opacity: 0.45;
+    transform: scale(1.12);
+    z-index: 0;
+}
+
+.fiumba-card-bg-1 { background-image: url('../fiumba/FIUMBAscreenshot1.png'); }
+.fiumba-card-bg-2 { background-image: url('../fiumba/FIUMBAscreenshot2.png'); }
+.fiumba-card-bg-3 { background-image: url('../fiumba/FIUMBAscreenshot3.png'); }
+
+.fiumba-content-card > *,
+.fiumba-download-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+.fiumba-content-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(5, 5, 8, 0.28), rgba(5, 5, 8, 0.16));
+    z-index: 0;
+}
+
+.fiumba-download-card::after {
+    content: none;
+}
+
+/* Requisitos del Sistema */
+.requirements-grid {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+.req-item {
+    flex: 1;
+    min-width: 250px;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 20px;
+    border-radius: 4px;
+    border: 1px solid #222;
+}
+
+.req-item strong { color: white; display: block; margin-bottom: 10px; }
+.req-item ul { list-style: none; }
+.req-item li { margin-bottom: 8px; color: #aaa; }
+.req-item li::before { content: "▪ "; color: var(--primary-green); }
+
+/* Historial de Versiones Changelog */
+.version-history { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 15px; 
+    margin-top: 20px; 
+}
+
+.version-item { 
+    display: flex; 
+    gap: 20px; 
+    background: rgba(20, 20, 30, 0.4); 
+    padding: 15px; 
+    border-radius: 4px; 
+    border-left: 3px solid #444; 
+}
+
+.v-badge { 
+    background: #222; 
+    color: #aaa; 
+    padding: 4px 10px; 
+    font-size: 0.9rem; 
+    font-weight: bold; 
+    border-radius: 3px; 
+    align-self: flex-start;
+}
+
+/* Contenedor de Descargas */
+.download-area {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+}
+
+/* THE STATION: estilos específicos */
+.the-station-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 220px;
+    padding: 16px 28px;
+    background: linear-gradient(135deg, #87ff7a 0%, #56d872 48%, #1fd15f 100%);
+    color: #050508;
+    border-radius: 999px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    margin-top: 18px;
+    border: 2px solid rgba(0,0,0,0.12);
+    box-shadow: 0 14px 30px rgba(8, 88, 25, 0.18);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.the-station-btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top left, rgba(255,255,255,0.35), transparent 35%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.the-station-btn:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 18px 36px rgba(8, 88, 25, 0.25);
+}
+
+.the-station-btn:hover::after {
+    opacity: 1;
+}
+
+.the-station-btn:active {
+    transform: translateY(0) scale(0.98);
+}
+
+.station-cta {
+    text-align: center;
+    margin: 26px 0 16px;
+}
+
+.station-page {
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 1100px;
+    margin: 40px auto;
+}
+
+.station-video {
+    background: #000;
+    border: 1px solid #222;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 20px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    text-decoration: none;
+    transition: transform 0.24s ease, background 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+    box-shadow: 0 0 0 rgba(255, 255, 255, 0);
+    position: relative;
+    overflow: hidden;
+}
+
+.back-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.24), transparent 42%);
+    opacity: 0;
+    transition: opacity 0.24s ease;
+}
+
+.back-btn:hover {
+    transform: translateY(-2px) scale(1.02);
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.32);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18);
+}
+
+.back-btn:hover::before {
+    opacity: 1;
+}
+
+.back-btn:active {
+    transform: translateY(0) scale(0.98);
+}
+
+/* CTA centering para THE STATION fuera de los cuadros */
+.station-cta {
+    text-align: center;
+    margin: 24px 0 12px;
+}
+    align-items: center;
+    padding: 60px 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.download-container {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+}
+
+.download-button {
+    display: inline-flex;
+    flex-direction: column;
+    background: linear-gradient(135deg, #ff4d4d 0%, var(--blood-red) 50%, #cc1f1f 100%);
+    color: white;
+    text-decoration: none;
+    padding: 22px 60px;
+    border-radius: 4px;
+    font-weight: bold;
+    margin-top: 30px;
+    border: 1px solid #ff7a7a;
+    box-shadow: 0 8px 25px rgba(255, 51, 51, 0.25);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease, border-color 0.22s ease;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.download-button::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,0.15) 45%, transparent 100%);
+    transform: translateX(-120%);
+    transition: transform 0.5s ease;
+    z-index: 0;
+}
+
+.download-button:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 14px 35px rgba(255, 51, 51, 0.35);
+    filter: brightness(1.08);
+    border-color: #ffb3b3;
+}
+
+.download-button:hover::before {
+    transform: translateX(120%);
+}
+
+.download-button:active {
+    transform: translateY(1px) scale(0.98);
+    box-shadow: 0 6px 16px rgba(255, 51, 51, 0.2);
+}
+
+.download-button .btn-text,
+.download-button .btn-sub {
+    position: relative;
+    z-index: 1;
+}
+
+.download-thanks {
+    margin-top: 16px;
+    min-height: 1.6em;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.1em;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.download-thanks.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.download-thanks .letter {
+    display: inline-block;
+    color: #ffe0e0;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+    opacity: 0;
+    transform: translateY(8px) scale(0.85);
+    animation: download-thanks-letter 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    animation-delay: calc(var(--i) * 0.04s);
+}
+
+@keyframes download-thanks-letter {
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.btn-text { font-size: 1.8rem; }
+.btn-sub { font-size: 0.85rem; opacity: 0.8; margin-top: 5px; font-weight: normal; }
+
+/* ==========================================================================
+   7. SECCIÓN ESPECÍFICA DE GEOMETRY ADVENTURE (NEÓN/CIBERPUNK)
+   ========================================================================== */
+.body-geometry {
+    font-family: 'Share Tech Mono', monospace;
+    background-color: #040209;
+}
+
+.geo-grid-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(rgba(189, 0, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(189, 0, 255, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 4;
+}
+
+.navbar-geometry {
+    border-bottom: 1px solid rgba(0, 240, 255, 0.2);
+    background: rgba(4, 2, 9, 0.9);
+}
+
+.geometry-hero-bg {
+    background: radial-gradient(circle at center, #1b0a3a 0%, #040209 100%);
+}
+
+.geometry-title {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    font-size: calc(2.2rem + 3.5vw);
+    color: #ffffff;
+    text-shadow: 0 0 20px var(--geo-neon-blue), 0 0 40px var(--geo-neon-purple);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.geo-badge-remake {
+    background: var(--geo-neon-yellow);
+    color: black;
+    font-family: 'Share Tech Mono', monospace;
+    font-weight: 900;
+    padding: 3px 15px;
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    border-radius: 3px;
+    margin-top: 5px;
+    box-shadow: 0 0 15px var(--geo-neon-yellow);
+}
+
+.geometry-subtitle {
+    font-size: 1.2rem;
+    color: #8a829e;
+    margin-top: 20px;
+    letter-spacing: 1px;
+}
+
+.text-block-geo {
+    background: var(--geo-dark-card);
+    border: 1px solid rgba(189, 0, 255, 0.15);
+    border-top: 4px solid var(--geo-neon-blue) !important;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.9), 0 0 30px rgba(0, 240, 255, 0.02);
+}
+
+.text-block-geo h2 {
+    color: var(--geo-neon-purple) !important;
+    letter-spacing: 1px;
+}
+
+.download-area-geo {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(to top, rgba(189, 0, 255, 0.05), transparent);
+}
+
+.download-area-geo h2 {
+    color: var(--geo-neon-purple);
+    letter-spacing: 2px;
+    text-shadow: 0 0 15px rgba(189, 0, 255, 0.4);
+}
+
+.geo-status-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 35px;
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid var(--geo-neon-yellow);
+    padding: 15px 30px;
+    font-weight: bold;
+    color: var(--geo-neon-yellow);
+    letter-spacing: 1px;
+    border-radius: 4px;
+    box-shadow: 0 0 20px rgba(255, 230, 0, 0.15);
+}
+
+.geo-pulse {
+    width: 10px;
+    height: 10px;
+    background-color: var(--geo-neon-yellow);
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 0 0 rgba(255, 230, 0, 0.7);
+    animation: pulse-yellow 1.8s infinite;
+}
+
+/* ==========================================================================
+   8. ANIMACIONES Y KEYFRAMES
+   ========================================================================== */
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-10px); }
+    60% { transform: translateY(-5px); }
+}
+
+@keyframes pulse-yellow {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 230, 0, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(255, 230, 0, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 230, 0, 0); }
+}
+
+@keyframes fiumba-flicker {
+    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+        color: #fff;
+        text-shadow: 0 0 10px rgba(255, 51, 51, 0.8), 0 0 20px rgba(255, 51, 51, 0.6), 0 0 40px rgba(255, 51, 51, 0.4), 0 0 70px #ff0000;
+    }
+    20%, 24%, 55% { color: #330a0a; text-shadow: none; }
+}
+
+@keyframes static-flicker {
+    0%, 100% { opacity: 0.9; text-shadow: 0 0 4px rgba(136, 153, 166, 0.4); }
+    32% { opacity: 0.95; }
+    33% { opacity: 0.5; text-shadow: none; }
+    34% { opacity: 0.9; }
+    65% { opacity: 1; }
+    66% { opacity: 0.3; }
+    67% { opacity: 0.85; }
+}
+
+/* ==========================================================================
+   9. TRANSICIONES DE PÁGINA (FADE IN / FADE OUT)
+   ========================================================================== */
+.page-transition-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #050508;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 1; 
+    transition: opacity 0.4s ease-in-out;
+}
+
+.page-transition-overlay.fade-in { opacity: 0; }
+.page-transition-overlay.fade-out { pointer-events: all; opacity: 1; }
+
+@media (max-width: 900px) {
+    .studio-cards,
+    .studio-roadmap {
+        grid-template-columns: 1fr;
+    }
+
+    .studio-banner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .studio-quote {
+        max-width: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-container { flex-direction: column; gap: 10px; }
+    .nav-links { gap: 10px; flex-wrap: wrap; justify-content: center; }
+    .nav-links a { font-size: 0.8rem; padding: 4px 8px !important; }
+    .nav-logo { font-size: 1.3rem; }
+    .text-block { padding: 25px; }
+}
+/* ==========================================================================
+   MEJORAS VISUALES GENERALES (MÁS ATRACTIVO SIN EXAGERAR)
+   ========================================================================== */
+.text-block {
+    border-radius: 8px !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    background: linear-gradient(145deg, rgba(16, 16, 24, 0.98), rgba(8, 8, 12, 0.98)) !important;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+    transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.3s ease !important;
+}
+.text-block:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+}
+.project-card {
+    border-radius: 6px !important;
+    background: #09090f !important;
+    transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.3s ease, box-shadow 0.3s ease !important;
+}
+.project-card:hover {
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   SISTEMA DE NAVEGACIÓN FLOTANTE LATERAL IZQUIERDO
+   ========================================================================== */
+.sidebar-container {
+    position: fixed;
+    top: 55%;
+    left: 0;
+    transform: translateY(-50%);
+    z-index: 1000;
+    display: flex;
+    align-items: flex-start;
+}
+.sidebar-toggle-btn {
+    background: #0c0c12;
+    color: #8899a6;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-left: none;
+    padding: 12px 10px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    border-radius: 0 6px 6px 0;
+    box-shadow: 4px 0 15px rgba(0,0,0,0.5);
+    transition: all 0.3s ease;
+}
+.sidebar-toggle-btn:hover, .sidebar-toggle-btn.active {
+    color: #ffffff;
+    background: #141420;
+    border-color: rgba(255, 255, 255, 0.2);
+    padding-left: 14px;
+}
+.sidebar-menu {
+    position: absolute;
+    top: 0;
+    left: -220px; /* Escondido por defecto */
+    width: 200px;
+    background: rgba(8, 8, 12, 0.98);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-left: none;
+    border-radius: 0 8px 8px 0;
+    padding: 15px;
+    box-shadow: 10px 0 30px rgba(0,0,0,0.8);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: left 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.sidebar-menu.open {
+    left: 33px; /* Se despliega pegado al botón */
+}
+.sidebar-title {
+    font-size: 0.75rem;
+    color: #4f5e71;
+    letter-spacing: 2px;
+    font-weight: bold;
+    margin-bottom: 5px;
+    display: block;
+}
+.sidebar-link {
+    color: #a0a0b0;
+    text-decoration: none;
+    font-size: 0.85rem;
+    padding: 8px 10px;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    border-left: 2px solid transparent;
+}
+.sidebar-link:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.03);
+    border-left-color: #3b82f6;
+}
+.sidebar-divider {
+    border: 0;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.08);
+    margin: 8px 0;
+}
+.sidebar-user {
+    font-size: 0.8rem;
+    color: #00ff66;
+    padding: 0 10px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.sidebar-logout-btn {
+    background: transparent;
+    color: #ff3333;
+    border: 1px solid rgba(255, 51, 51, 0.2);
+    padding: 5px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.75rem;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: all 0.2s ease;
+    margin-top: 5px;
+}
+.sidebar-logout-btn:hover {
+    background: rgba(255, 51, 51, 0.1);
+    color: #ff6666;
+    border-color: #ff3333;
+}
+
+/* ==========================================================================
+   MODAL DE LOGIN MINIMALISTA Y ESTÉTICO
+   ========================================================================== */
+.login-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(3, 3, 5, 0.9);
+    backdrop-filter: blur(8px);
+    z-index: 10000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.3s ease;
+}
+.login-box {
+    background: #0c0c12;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 3px solid #3b82f6;
+    padding: 35px 30px;
+    width: 100%;
+    max-width: 340px;
+    border-radius: 6px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+    text-align: center;
+}
+.login-box h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 1px;
+    color: #ffffff;
+    margin-bottom: 5px;
+}
+.login-box p {
+    font-size: 0.85rem;
+    color: #667688;
+    margin-bottom: 25px;
+}
+.input-group {
+    margin-bottom: 15px;
+}
+.input-group input {
+    width: 100%;
+    background: #050508;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 12px 15px;
+    color: #ffffff;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.95rem;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+.input-group input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 10px rgba(59, 130, 246, 0.2);
+}
+.login-btn-submit {
+    width: 100%;
+    background: #3b82f6;
+    color: #ffffff;
+    border: none;
+    padding: 12px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 4px;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+    transition: all 0.2s ease;
+}
+.login-btn-submit:hover {
+    background: #2563eb;
+    box-shadow: 0 6px 20px rgba(59, 130, 246, 0.5);
+}
